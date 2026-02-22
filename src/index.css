@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 27% 92%;
+    --foreground: 0 0% 11%;
+    --card: 36 27% 92%;
+    --card-foreground: 0 0% 11%;
+    --popover: 36 27% 92%;
+    --popover-foreground: 0 0% 11%;
+    --primary: 0 0% 11%;
+    --primary-foreground: 36 27% 92%;
+    --secondary: 33 16% 87%;
+    --secondary-foreground: 0 0% 11%;
+    --muted: 33 16% 87%;
+    --muted-foreground: 20 5% 40%;
+    --accent: 12 70% 51%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 12 70% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 11%;
+    --input: 0 0% 11%;
+    --ring: 0 0% 11%;
+    --radius: 0rem;
+    --sidebar-background: 36 27% 92%;
+    --sidebar-foreground: 0 0% 11%;
+    --sidebar-primary: 0 0% 11%;
+    --sidebar-primary-foreground: 36 27% 92%;
+    --sidebar-accent: 33 16% 87%;
+    --sidebar-accent-foreground: 0 0% 11%;
+    --sidebar-border: 0 0% 11%;
+    --sidebar-ring: 0 0% 11%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Marquee Animations */
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll-left 20s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll-right 20s linear infinite;
+}
+
+/* Hide scrollbar for shop carousel */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
